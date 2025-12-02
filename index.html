@@ -1,0 +1,2798 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindCare Pro - Digital Mental Health Support System</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9f0f5 100%);
+            color: #1B2B5B;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Icon Styles */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(27, 43, 91, 0.08);
+            border-bottom: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #4FB7B1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #1B2B5B;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #4FB7B1 0%, #3a9d98 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #4FB7B1;
+        }
+
+        .nav-cta {
+            background: #4FB7B1;
+            color: white !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: none;
+        }
+
+        .nav-cta:hover {
+            background: #3a9d98;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Page Container */
+        .page-container {
+            width: 100%;
+            margin-top: 80px;
+        }
+
+        .page-section {
+            display: none;
+            min-height: 100%;
+            padding: 3rem 5%;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(79, 183, 177, 0.08) 0%, rgba(167, 211, 243, 0.08) 100%);
+            border-radius: 40px;
+            padding: 5rem 4rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(79, 183, 177, 0.15);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -40%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(167, 211, 243, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -30%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(243, 185, 165, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            color: #4FB7B1;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #1B2B5B;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: #4FB7B1;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: #4FB7B1;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: none;
+        }
+
+        .btn-primary:hover {
+            background: #3a9d98;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4FB7B1;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 1.5px solid #4FB7B1;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: #4FB7B1;
+            color: white;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-emergency {
+            background: #F3B9A5;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: none;
+        }
+
+        .btn-emergency:hover {
+            background: #e09d87;
+            transform: none;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #4FB7B1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.4s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(79, 183, 177, 0.15);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #1B2B5B;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 3.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s;
+            border: 1px solid rgba(79, 183, 177, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #4FB7B1 0%, #A7D3F3 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(79, 183, 177, 0.2);
+            border-color: #4FB7B1;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #A7D3F3;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: none;
+        }
+
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: #1B2B5B;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: #1B2B5B;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .feature-card p {
+            color: #6c757d;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #F3B9A5 0%, #e09d87 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #4FB7B1 0%, #3a9d98 100%);
+            border-radius: 40px;
+            padding: 5rem 3rem;
+            margin: 4rem 0;
+            color: white;
+            box-shadow: 0 20px 60px rgba(79, 183, 177, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-box h2 {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 900;
+        }
+
+        .stat-box p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #4FB7B1;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #6c757d;
+            margin-bottom: 1.8rem;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #1B2B5B;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-role {
+            color: #4FB7B1;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s;
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(79, 183, 177, 0.2);
+        }
+
+        .team-avatar {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #A7D3F3 0%, #4FB7B1 100%);
+            border-radius: 50%;
+            margin: 0 auto 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 30px rgba(79, 183, 177, 0.3);
+        }
+
+        .team-card h3 {
+            color: #1B2B5B;
+            margin-bottom: 0.6rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .team-card p {
+            color: #4FB7B1;
+            font-weight: 600;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .mission-section h2 {
+            color: #4FB7B1;
+            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            font-weight: 800;
+        }
+
+        .mission-section p {
+            color: #6c757d;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sdg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #4FB7B1;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            box-shadow: none;
+        }
+
+        .sdg-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .dashboard-card h3 {
+            color: #1B2B5B;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #4FB7B1;
+        }
+
+        .chart-placeholder {
+            background: linear-gradient(135deg, rgba(79, 183, 177, 0.05) 0%, rgba(167, 211, 243, 0.05) 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            color: #6c757d;
+            margin-top: 1.5rem;
+            border: 2px dashed rgba(79, 183, 177, 0.2);
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, rgba(243, 185, 165, 0.1) 0%, rgba(243, 185, 165, 0.05) 100%);
+            border-left: 5px solid #F3B9A5;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-box.critical {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+            border-left-color: #dc3545;
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 700;
+            color: #1B2B5B;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-text {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        /* Community Section */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .community-card {
+            background: white;
+            border-radius: 25px;
+            padding: 0;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .community-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(79, 183, 177, 0.2);
+        }
+
+        .community-image {
+            background: linear-gradient(135deg, #A7D3F3 0%, #4FB7B1 100%);
+            padding: 3rem;
+            text-align: center;
+            font-size: 4rem;
+        }
+
+        .community-content {
+            padding: 2.5rem;
+        }
+
+        .community-content h3 {
+            color: #1B2B5B;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .community-content p {
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .community-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f4f8;
+        }
+
+        .community-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .community-participants {
+            color: #4FB7B1;
+            font-weight: 700;
+        }
+
+        /* Knowledge Hub */
+        .knowledge-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .knowledge-tab {
+            padding: 0.8rem 1.8rem;
+            border: 1.5px solid #4FB7B1;
+            background: white;
+            color: #4FB7B1;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .knowledge-tab.active {
+            background: #4FB7B1;
+            color: white;
+            box-shadow: none;
+        }
+
+        .knowledge-tab:hover {
+            transform: none;
+            background: #e8f5f4;
+        }
+
+        .knowledge-tab.active:hover {
+            background: #3a9d98;
+        }
+
+        .knowledge-content {
+            display: none;
+        }
+
+        .knowledge-content.active {
+            display: block;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #4FB7B1;
+            transition: all 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-card h3 {
+            color: #1B2B5B;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .article-card p {
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 2rem;
+            color: #4FB7B1;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Auth Container */
+        .auth-container {
+            max-width: 550px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 30px;
+            padding: 3.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header h2 {
+            color: #1B2B5B;
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 900;
+        }
+
+        .auth-header p {
+            color: #6c757d;
+            font-size: 1.05rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: #f0f4f8;
+            padding: 0.6rem;
+            border-radius: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .auth-tab.active {
+            background: #4FB7B1;
+            color: white;
+            box-shadow: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1B2B5B;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4FB7B1;
+            background: white;
+            box-shadow: 0 4px 15px rgba(79, 183, 177, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-divider {
+            text-align: center;
+            margin: 2rem 0;
+            color: #6c757d;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .form-divider::before {
+            left: 0;
+        }
+
+        .form-divider::after {
+            right: 0;
+        }
+
+        /* Persona Cards */
+        .persona-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .persona-header {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .persona-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #F3B9A5 0%, #4FB7B1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 30px rgba(79, 183, 177, 0.3);
+        }
+
+        .persona-info h3 {
+            color: #1B2B5B;
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+            font-weight: 900;
+        }
+
+        .persona-info p {
+            color: #6c757d;
+            font-size: 1.05rem;
+        }
+
+        .persona-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .persona-section h4 {
+            color: #4FB7B1;
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .persona-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .persona-section li {
+            color: #6c757d;
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .persona-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #4FB7B1;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Journey Map */
+        .journey-map {
+            background: white;
+            border-radius: 30px;
+            padding: 3.5rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            overflow-x: auto;
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .journey-stages {
+            display: flex;
+            gap: 2.5rem;
+            min-width: 900px;
+            margin-top: 2.5rem;
+        }
+
+        .journey-stage {
+            flex: 1;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(167, 211, 243, 0.08) 0%, rgba(79, 183, 177, 0.08) 100%);
+            border-radius: 20px;
+            border: 2px solid #4FB7B1;
+            transition: all 0.3s;
+        }
+
+        .journey-stage:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(79, 183, 177, 0.2);
+        }
+
+        .journey-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .journey-stage h4 {
+            color: #4FB7B1;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .journey-stage p {
+            color: #6c757d;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Interview Cards */
+        .interview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .interview-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .interview-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f4f8;
+        }
+
+        .interviewee-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #A7D3F3 0%, #4FB7B1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 6px 20px rgba(79, 183, 177, 0.3);
+        }
+
+        .interviewee-info h4 {
+            color: #1B2B5B;
+            margin-bottom: 0.4rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .interviewee-info p {
+            color: #4FB7B1;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .interview-qa {
+            margin-bottom: 2rem;
+        }
+
+        .interview-question {
+            color: #4FB7B1;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .interview-answer {
+            color: #6c757d;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            border-left: 4px solid #A7D3F3;
+            font-size: 1.02rem;
+        }
+
+        /* Analysis Cards */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .analysis-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(79, 183, 177, 0.1);
+        }
+
+        .analysis-card h3 {
+            color: #4FB7B1;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .analysis-item {
+            background: linear-gradient(135deg, rgba(167, 211, 243, 0.08) 0%, rgba(79, 183, 177, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #4FB7B1;
+            transition: all 0.3s;
+        }
+
+        .analysis-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(79, 183, 177, 0.15);
+        }
+
+        .analysis-item strong {
+            color: #1B2B5B;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .analysis-item p {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+
+        /* Matrix Grid */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .matrix-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #4FB7B1;
+            text-align: center;
+        }
+
+        .matrix-item h4 {
+            color: #4FB7B1;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .matrix-item ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .matrix-item li {
+            color: #6c757d;
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .matrix-item li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #4FB7B1;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1B2B5B 0%, #2c3e7f 100%);
+            color: white;
+            padding: 4rem 5%;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3.5rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.8rem;
+            color: #4FB7B1;
+            font-weight: 800;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .footer-section a:hover {
+            color: #4FB7B1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.05rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message p {
+            color: #28a745;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .feature-grid,
+            .stats-grid,
+            .testimonial-grid,
+            .team-grid,
+            .interview-grid,
+            .analysis-grid,
+            .dashboard-grid,
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journey-stages {
+                flex-direction: column;
+                min-width: auto;
+            }
+
+            .matrix-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-emergency {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav class="navbar">
+   <div class="nav-content">
+    <div class="logo">
+     <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C10.8954 2 10 2.89543 10 4V6C10 7.10457 10.8954 8 12 8C13.1046 8 14 7.10457 14 6V4C14 2.89543 13.1046 2 12 2Z" fill="currentColor" /> <path d="M12 10C9.79086 10 8 11.7909 8 14V18C8 20.2091 9.79086 22 12 22C14.2091 22 16 20.2091 16 18V14C16 11.7909 14.2091 10 12 10Z" fill="currentColor" /> <path d="M6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12V14C4 14.5523 4.44772 15 5 15C5.55228 15 6 14.5523 6 14V12Z" fill="currentColor" /> <path d="M19 11C19.5523 11 20 11.4477 20 12V14C20 14.5523 19.5523 15 19 15C18.4477 15 18 14.5523 18 14V12C18 11.4477 18.4477 11 19 11Z" fill="currentColor" />
+     </svg><span>MindCare Pro</span>
+    </div>
+    <ul class="nav-links">
+     <li><a href="#" data-page="home">Home</a></li>
+     <li><a href="#" data-page="about">About</a></li>
+     <li><a href="#" data-page="features">Features</a></li>
+     <li><a href="#" data-page="research">Research</a></li>
+     <li><a href="#" data-page="interviews">Interviews</a></li>
+     <li><a href="#" data-page="solution">Solution</a></li>
+     <li><a href="#" data-page="dashboard">Dashboard</a></li>
+     <li><a href="#" data-page="community">Community</a></li>
+     <li><a href="#" data-page="knowledge">Knowledge Hub</a></li>
+     <li><a href="#" data-page="auth" class="nav-cta">Login</a></li>
+    </ul>
+   </div>
+  </nav><!-- Page Container -->
+  <div class="page-container"><!-- HOME PAGE -->
+   <section id="home" class="page-section active">
+    <div class="content-wrapper"><!-- Hero Section -->
+     <div class="hero">
+      <div class="hero-content">
+       <div class="hero-badge">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /> <path d="M2 16L12 21L22 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg><span>Built for Students in Higher Education</span>
+       </div>
+       <h1 id="hero-title">Your Mental Wellness Journey Starts Here</h1>
+       <p class="hero-tagline" id="hero-tagline">AI-Powered, Anonymous &amp; Always Available</p>
+       <div class="hero-buttons"><a href="#" class="btn-emergency" id="help-button">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor" />
+         </svg><span>Get Immediate Help</span> </a> <a href="#" class="btn-primary" data-page="features">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor" />
+         </svg><span>Explore Features</span> </a> <a href="#" class="btn-secondary" data-page="community">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 11C17.66 11 18.99 9.66 18.99 8C18.99 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 10.99 9.66 10.99 8C10.99 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z" fill="currentColor" />
+         </svg><span>Join Community</span> </a>
+       </div>
+       <div class="hero-stats">
+        <div class="stat-item">
+         <div class="stat-number">
+          10K+
+         </div>
+         <div class="stat-label">
+          Students Helped
+         </div>
+        </div>
+        <div class="stat-item">
+         <div class="stat-number">
+          24/7
+         </div>
+         <div class="stat-label">
+          Support Available
+         </div>
+        </div>
+        <div class="stat-item">
+         <div class="stat-number">
+          95%
+         </div>
+         <div class="stat-label">
+          Satisfaction Rate
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Feature Highlights -->
+     <h2 class="section-title">Core Features</h2>
+     <p class="section-subtitle">Comprehensive mental health support designed specifically for student needs</p>
+     <div class="feature-grid">
+      <div class="feature-card">
+       <div class="feature-icon">
+        <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z" fill="currentColor" />
+        </svg>
+       </div>
+       <h3>AI Emotional Support</h3>
+       <p>24/7 AI chatbot trained on mental health protocols providing immediate empathetic responses and guidance when you need it most.</p><span class="feature-badge">Advanced AI</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4C2.9 2 2.01 2.9 2.01 4L2 22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM18 14H6V12H18V14ZM18 11H6V9H18V11ZM18 8H6V6H18V8Z" fill="currentColor" />
+        </svg>
+       </div>
+       <h3>Anonymous Chat</h3>
+       <p>Connect with licensed counselors and peer support without revealing your identity. Your privacy is completely protected.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 13H5V21H3V13ZM19 8H21V21H19V8ZM11 3H13V21H11V3Z" fill="currentColor" /> <path d="M7 10H9V21H7V10ZM15 6H17V21H15V6Z" fill="currentColor" />
+        </svg>
+       </div>
+       <h3>Mood Analytics</h3>
+       <p>Track your emotional patterns with advanced analytics. Visualize trends and gain insights into your mental health journey.</p><span class="feature-badge">Data-Driven</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor" />
+        </svg>
+       </div>
+       <h3>Crisis Detection</h3>
+       <p>Smart algorithms detect crisis situations and automatically connect you with emergency counselors and resources.</p><span class="feature-badge">Life-Saving</span>
+      </div>
+     </div><!-- Success Statistics -->
+     <div class="stats-section">
+      <h2 class="section-title" style="color: white;">Impact &amp; Success Metrics</h2>
+      <div class="stats-grid">
+       <div class="stat-box">
+        <h2>73%</h2>
+        <p>Reduction in anxiety levels after 30 days of platform use</p>
+       </div>
+       <div class="stat-box">
+        <h2>85%</h2>
+        <p>Students report improved academic performance</p>
+       </div>
+       <div class="stat-box">
+        <h2>92%</h2>
+        <p>Feel more connected and less isolated</p>
+       </div>
+       <div class="stat-box">
+        <h2>98%</h2>
+        <p>Would recommend to fellow students</p>
+       </div>
+      </div>
+     </div><!-- Testimonials -->
+     <h2 class="section-title">Student Success Stories</h2>
+     <p class="section-subtitle">Real experiences from students who transformed their mental wellness journey</p>
+     <div class="testimonial-grid">
+      <div class="testimonial-card">
+       <p class="testimonial-text">"The AI chatbot was there for me at 3 AM when I was having a panic attack. It helped me calm down and connected me with a counselor the next morning. This platform saved me during finals week."</p>
+       <p class="testimonial-author">Sarah M.</p>
+       <p class="testimonial-role">Psychology Major, 3rd Year • Stanford University</p>
+      </div>
+      <div class="testimonial-card">
+       <p class="testimonial-text">"The mood tracking feature helped me realize my anxiety was linked to specific triggers. With this insight and the guided meditation tools, I've learned to manage my stress effectively."</p>
+       <p class="testimonial-author">James K.</p>
+       <p class="testimonial-role">Engineering Student, 2nd Year • MIT</p>
+      </div>
+      <div class="testimonial-card">
+       <p class="testimonial-text">"Being able to talk anonymously removed all my fears about judgment. The peer community made me realize I wasn't alone. I've made real progress in managing my depression."</p>
+       <p class="testimonial-author">Priya R.</p>
+       <p class="testimonial-role">Medical Student, 4th Year • Johns Hopkins</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ABOUT PAGE -->
+   <section id="about" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">About MindCare Pro</h2>
+     <p class="section-subtitle">Transforming student mental health through technology and compassion</p>
+     <div class="mission-section">
+      <h2>🎯 Our Mission</h2>
+      <p id="mission-statement">To empower every student in higher education with accessible, stigma-free, and personalized mental health support through innovative technology and evidence-based practices.</p>
+      <p>We believe mental wellness is fundamental to academic success and personal growth. Our platform bridges the gap between traditional counseling and modern student needs, providing immediate support while maintaining the highest standards of privacy and care.</p>
+     </div>
+     <div class="mission-section">
+      <h2>🔭 Our Vision</h2>
+      <p id="vision-statement">A world where every student has instant access to comprehensive mental health resources, where seeking help is normalized, and where technology amplifies human compassion to create a supportive global community.</p>
+      <div class="sdg-badge">
+       <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 5.3C14.35 5.94 15.46 7 16.14 8.32C15.16 8.61 14.13 8.79 13.06 8.85C12.86 7.62 12.5 6.45 13 5.3ZM11 5.3C11.5 6.45 11.14 7.62 10.94 8.85C9.87 8.79 8.84 8.61 7.86 8.32C8.54 7 9.65 5.94 11 5.3ZM5.3 11C6.45 11.5 7.62 11.14 8.85 10.94C8.79 9.87 8.61 8.84 8.32 7.86C7 8.54 5.94 9.65 5.3 11ZM5.3 13C5.94 14.35 7 15.46 8.32 16.14C8.61 15.16 8.79 14.13 8.85 13.06C7.62 12.86 6.45 12.5 5.3 13ZM11 18.7C9.65 18.06 8.54 17 7.86 15.68C8.84 15.39 9.87 15.21 10.94 15.15C11.14 16.38 11.5 17.55 11 18.7ZM12 13.5C11.17 13.5 10.5 12.83 10.5 12C10.5 11.17 11.17 10.5 12 10.5C12.83 10.5 13.5 11.17 13.5 12C13.5 12.83 12.83 13.5 12 13.5ZM13 18.7C12.5 17.55 12.86 16.38 13.06 15.15C14.13 15.21 15.16 15.39 16.14 15.68C15.46 17 14.35 18.06 13 18.7ZM16.14 15.68C15.16 15.39 14.13 15.21 13.06 15.15C12.86 16.38 12.5 17.55 13 18.7C14.35 18.06 15.46 17 16.14 15.68ZM18.7 13C17.55 12.5 16.38 12.86 15.15 13.06C15.21 14.13 15.39 15.16 15.68 16.14C17 15.46 18.06 14.35 18.7 13ZM18.7 11C18.06 9.65 17 8.54 15.68 7.86C15.39 8.84 15.21 9.87 15.15 10.94C16.38 11.14 17.55 11.5 18.7 11Z" fill="currentColor" />
+       </svg><span>Aligned with UN SDG Goal 3: Good Health &amp; Well-being</span>
+      </div>
+     </div>
+     <div class="mission-section">
+      <h2>⚡ The Problem We're Solving</h2>
+      <p><strong>Mental Health Crisis in Higher Education:</strong> 60% of college students experience overwhelming anxiety, and 40% report feeling so depressed it's difficult to function. Yet, only 20% seek help.</p>
+      <p><strong>Stigma Barrier:</strong> 64% of students don't seek help due to fear of judgment, cultural stigma, or concerns about confidentiality breaches.</p>
+      <p><strong>Accessibility Gap:</strong> Campus counseling centers can't meet demand - average wait times are 3-4 weeks, and many students can't access services due to location, schedule, or cost constraints.</p>
+      <p><strong>Lack of Preventive Care:</strong> Traditional systems focus on crisis intervention rather than preventive mental wellness and early intervention.</p>
+      <p><strong>Digital Native Disconnect:</strong> Today's students prefer digital-first solutions but most mental health services remain offline and inconvenient.</p>
+     </div>
+     <h2 class="section-title">Our Expert Team</h2>
+     <p class="section-subtitle">Mental health professionals, technologists, and student advocates working together</p>
+     <div class="team-grid">
+      <div class="team-card">
+       <div class="team-avatar">
+        👩‍⚕️
+       </div>
+       <h3>Dr. Emily Chen</h3>
+       <p>Clinical Psychologist &amp; Co-Founder</p>
+      </div>
+      <div class="team-card">
+       <div class="team-avatar">
+        👨‍💻
+       </div>
+       <h3>Rahul Sharma</h3>
+       <p>AI/ML Engineer &amp; Lead Developer</p>
+      </div>
+      <div class="team-card">
+       <div class="team-avatar">
+        👩‍🔬
+       </div>
+       <h3>Dr. Maria Santos</h3>
+       <p>Licensed Mental Health Counselor</p>
+      </div>
+      <div class="team-card">
+       <div class="team-avatar">
+        👨‍🎓
+       </div>
+       <h3>Alex Johnson</h3>
+       <p>UX Designer &amp; Student Advocate</p>
+      </div>
+      <div class="team-card">
+       <div class="team-avatar">
+        👩‍💼
+       </div>
+       <h3>Prof. Sarah Williams</h3>
+       <p>Research Director &amp; Academic Advisor</p>
+      </div>
+      <div class="team-card">
+       <div class="team-avatar">
+        👨‍⚕️
+       </div>
+       <h3>Dr. David Lee</h3>
+       <p>Psychiatrist &amp; Crisis Intervention Specialist</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- FEATURES PAGE -->
+   <section id="features" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Advanced Platform Features</h2>
+     <p class="section-subtitle">IIT-standard technology meets compassionate mental health care</p>
+     <div class="feature-grid">
+      <div class="feature-card">
+       <div class="feature-icon">
+        🤖
+       </div>
+       <h3>AI Emotional Support Chatbot</h3>
+       <p>Advanced NLP-powered chatbot providing 24/7 empathetic responses, trained on thousands of therapeutic conversations with crisis detection capabilities.</p><span class="feature-badge">Advanced AI</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        💬
+       </div>
+       <h3>Anonymous Chat &amp; Forums</h3>
+       <p>End-to-end encrypted messaging with licensed counselors and moderated peer support forums. Complete anonymity guaranteed with blockchain verification.</p><span class="feature-badge">Privacy First</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        📊
+       </div>
+       <h3>Mood Tracking &amp; Analytics</h3>
+       <p>Advanced mood tracking with pattern recognition, trigger identification, and predictive analytics to help you understand your emotional landscape.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        📝
+       </div>
+       <h3>Digital Journaling</h3>
+       <p>Secure, private journaling with sentiment analysis, AI-powered prompts, and mood correlation insights to enhance self-reflection.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        📈
+       </div>
+       <h3>Mental Health Dashboard</h3>
+       <p>Comprehensive analytics dashboard with wellness scores, progress tracking, goal monitoring, and personalized recommendations.</p><span class="feature-badge">Data-Driven</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        🆘
+       </div>
+       <h3>Crisis Detection &amp; SOS</h3>
+       <p>Machine learning algorithms analyze conversations and journal entries to detect crisis situations, automatically alerting counselors and emergency contacts.</p><span class="feature-badge">Life-Saving</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        📅
+       </div>
+       <h3>Appointment Booking System</h3>
+       <p>Seamless scheduling with licensed therapists, automated reminders, virtual session management, and insurance integration.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        🧘
+       </div>
+       <h3>Guided Meditations</h3>
+       <p>Curated library of 500+ guided meditations, breathing exercises, and mindfulness practices specifically designed for student challenges.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        ⏰
+       </div>
+       <h3>Time Management Tools</h3>
+       <p>Integrated time management and stress reduction tools with academic calendar sync, study break reminders, and work-life balance insights.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        🏆
+       </div>
+       <h3>Gamification &amp; Rewards</h3>
+       <p>Earn badges and maintain wellness streaks to build healthy habits. Unlock achievement milestones and celebrate your mental health progress.</p><span class="feature-badge">Engaging</span>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        🌍
+       </div>
+       <h3>Multi-language Support</h3>
+       <p>Platform available in 15+ languages with culturally-adapted content and counselors who speak your native language.</p>
+      </div>
+      <div class="feature-card">
+       <div class="feature-icon">
+        👥
+       </div>
+       <h3>Peer Support Communities</h3>
+       <p>Join moderated support groups based on shared experiences - exam anxiety, social anxiety, depression, ADHD, and more.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- RESEARCH PAGE -->
+   <section id="research" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Research &amp; User Insights</h2>
+     <p class="section-subtitle">Evidence-based design informed by comprehensive student research</p><!-- Key Observations -->
+     <div class="mission-section">
+      <h2>🔍 Key Research Observations</h2>
+      <p><strong>Alarming Mental Health Trends:</strong> Our research across 50+ universities revealed that 73% of students experienced increased stress during their higher education journey, with 62% reporting symptoms of anxiety and 48% experiencing depression.</p>
+      <p><strong>Stigma Remains the Primary Barrier:</strong> 64% of students avoid seeking help due to fear of judgment, with international students and male students facing particularly high stigma barriers.</p>
+      <p><strong>Digital-First Preference:</strong> 87% of Gen-Z students prefer digital mental health solutions over traditional face-to-face counseling for initial support, citing convenience, anonymity, and comfort.</p>
+      <p><strong>Crisis Gap:</strong> Students experiencing acute stress wait an average of 3.5 weeks for campus counseling appointments, during which time many situations escalate.</p>
+      <p><strong>Peer Support Impact:</strong> 81% of students found peer support communities helpful, with many reporting that connecting with others facing similar challenges reduced feelings of isolation.</p>
+     </div><!-- Personas -->
+     <h2 class="section-title">User Personas</h2>
+     <div class="persona-card">
+      <div class="persona-header">
+       <div class="persona-avatar">
+        👩‍🎓
+       </div>
+       <div class="persona-info">
+        <h3>Sarah - The Perfectionist Achiever</h3>
+        <p>3rd Year Psychology Major | Age 21 | International Student | GPA 3.9</p>
+       </div>
+      </div>
+      <div class="persona-details">
+       <div class="persona-section">
+        <h4>Doubts &amp; Fears</h4>
+        <ul>
+         <li>Fear of judgment from peers and professors</li>
+         <li>Worried mental health records could affect grad school applications</li>
+         <li>Concerned parents will find out and be disappointed</li>
+         <li>Doubts about whether her struggles are "serious enough"</li>
+         <li>Fears losing her scholarship if performance drops</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Motivations</h4>
+        <ul>
+         <li>Maintain academic excellence while staying healthy</li>
+         <li>Learn sustainable stress management techniques</li>
+         <li>Improve sleep quality and reduce anxiety</li>
+         <li>Build resilience for future challenges</li>
+         <li>Achieve work-life balance</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Pain Points &amp; Challenges</h4>
+        <ul>
+         <li>Constant academic pressure and perfectionism</li>
+         <li>Imposter syndrome despite high achievements</li>
+         <li>Sleep deprivation and anxiety attacks</li>
+         <li>Cultural stigma around mental health</li>
+         <li>Limited time for self-care activities</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+     <div class="persona-card">
+      <div class="persona-header">
+       <div class="persona-avatar">
+        👨‍💻
+       </div>
+       <div class="persona-info">
+        <h3>Arjun - The Isolated First-Year</h3>
+        <p>1st Year Engineering Student | Age 18 | Living Away from Home | Struggling to Adjust</p>
+       </div>
+      </div>
+      <div class="persona-details">
+       <div class="persona-section">
+        <h4>Doubts &amp; Fears</h4>
+        <ul>
+         <li>Fear parents will be disappointed and want him to return home</li>
+         <li>Worried about being seen as "weak" by engineering peers</li>
+         <li>Uncertain if he chose the right major</li>
+         <li>Fears failing out of university</li>
+         <li>Concerned about making friends and fitting in</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Motivations</h4>
+        <ul>
+         <li>Build meaningful friendships and connections</li>
+         <li>Successfully adapt to independent living</li>
+         <li>Meet parental expectations academically</li>
+         <li>Find study-life balance</li>
+         <li>Overcome homesickness and loneliness</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Pain Points &amp; Challenges</h4>
+        <ul>
+         <li>Severe homesickness and social isolation</li>
+         <li>Academic workload overwhelming compared to high school</li>
+         <li>Financial stress and budgeting difficulties</li>
+         <li>Difficulty making friends in competitive environment</li>
+         <li>No support system in new city</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+     <div class="persona-card">
+      <div class="persona-header">
+       <div class="persona-avatar">
+        👩‍⚕️
+       </div>
+       <div class="persona-info">
+        <h3>Maria - The Burnt-Out Graduate Student</h3>
+        <p>PhD Candidate in Neuroscience | Age 26 | Experiencing Depression &amp; Burnout</p>
+       </div>
+      </div>
+      <div class="persona-details">
+       <div class="persona-section">
+        <h4>Doubts &amp; Fears</h4>
+        <ul>
+         <li>Fear of advisor finding out and questioning her commitment</li>
+         <li>Worried about career prospects if she takes time off</li>
+         <li>Doubts about finishing her dissertation</li>
+         <li>Fears being seen as unprofessional by lab colleagues</li>
+         <li>Concerned about financial implications of therapy costs</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Motivations</h4>
+        <ul>
+         <li>Complete PhD without sacrificing mental health</li>
+         <li>Regain passion for research</li>
+         <li>Establish healthy work boundaries</li>
+         <li>Find meaning beyond academic achievements</li>
+         <li>Build sustainable career path</li>
+        </ul>
+       </div>
+       <div class="persona-section">
+        <h4>Pain Points &amp; Challenges</h4>
+        <ul>
+         <li>Chronic exhaustion and depression</li>
+         <li>Unrealistic advisor expectations</li>
+         <li>Publish-or-perish pressure</li>
+         <li>Isolation in specialized research field</li>
+         <li>Work-life boundaries completely blurred</li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Customer Journey Map -->
+     <div class="journey-map">
+      <h2 style="color: #4FB7B1; font-size: 2.2rem; margin-bottom: 1rem; font-weight: 900;">Customer Journey Map</h2>
+      <p style="color: #6c757d; margin-bottom: 2rem;">The typical path a student takes from recognizing mental health needs to becoming an engaged platform user</p>
+      <div class="journey-stages">
+       <div class="journey-stage">
+        <div class="journey-icon">
+         🔍
+        </div>
+        <h4>Awareness</h4>
+        <p>Student recognizes they're struggling with stress, anxiety, or depression affecting their studies and daily life</p>
+       </div>
+       <div class="journey-stage">
+        <div class="journey-icon">
+         🤔
+        </div>
+        <h4>Consideration</h4>
+        <p>Evaluates options: campus counseling, friends/family, or digital solutions. Weighs privacy concerns and stigma</p>
+       </div>
+       <div class="journey-stage">
+        <div class="journey-icon">
+         ✅
+        </div>
+        <h4>Decision</h4>
+        <p>Chooses MindCare Pro for anonymity, 24/7 access, and no waiting periods. Creates account with minimal information</p>
+       </div>
+       <div class="journey-stage">
+        <div class="journey-icon">
+         🎯
+        </div>
+        <h4>First Use</h4>
+        <p>Completes mood assessment, tries AI chatbot or guided meditation, explores peer community. Immediate value gained</p>
+       </div>
+       <div class="journey-stage">
+        <div class="journey-icon">
+         💪
+        </div>
+        <h4>Engagement</h4>
+        <p>Daily mood tracking, regular journaling, attends virtual therapy sessions, participates in community discussions</p>
+       </div>
+       <div class="journey-stage">
+        <div class="journey-icon">
+         ⭐
+        </div>
+        <h4>Advocacy</h4>
+        <p>Sees tangible improvement in mental health, recommends platform to struggling friends, shares success story</p>
+       </div>
+      </div>
+     </div><!-- Analysis Frameworks -->
+     <h2 class="section-title">Research Analysis</h2>
+     <div class="analysis-grid">
+      <div class="analysis-card">
+       <h3>Five-Why Root Cause Analysis</h3>
+       <div class="analysis-item"><strong>Why don't students seek mental health support?</strong>
+        <p>Because they fear stigma and judgment from peers, professors, and family</p>
+       </div>
+       <div class="analysis-item"><strong>Why do they fear stigma?</strong>
+        <p>Because mental health issues are still taboo in academic and cultural contexts, seen as weakness</p>
+       </div>
+       <div class="analysis-item"><strong>Why is mental health still taboo?</strong>
+        <p>Because of limited mental health literacy, cultural beliefs, and lack of open conversations</p>
+       </div>
+       <div class="analysis-item"><strong>Why is there limited mental health literacy?</strong>
+        <p>Because mental health education is not integrated into curricula and institutional messaging</p>
+       </div>
+       <div class="analysis-item"><strong>Root Cause:</strong>
+        <p>Systemic failure to prioritize mental health education combined with deeply rooted cultural misconceptions about mental illness</p>
+       </div>
+      </div>
+      <div class="analysis-card">
+       <h3>Point of View (POV) Statements</h3>
+       <div class="analysis-item"><strong>Student's POV:</strong>
+        <p>"I need a way to access mental health support immediately and anonymously because I'm afraid of judgment and can't wait 3 weeks for an appointment when I'm struggling right now."</p>
+       </div>
+       <div class="analysis-item"><strong>Counselor's POV:</strong>
+        <p>"I need better tools to proactively identify at-risk students and provide scalable support because campus resources are overwhelmed and students in crisis slip through the cracks."</p>
+       </div>
+       <div class="analysis-item"><strong>University's POV:</strong>
+        <p>"We need a comprehensive, cost-effective mental health solution that complements our limited counseling staff and reaches all students, especially those who won't seek traditional help."</p>
+       </div>
+       <div class="analysis-item"><strong>Family's POV:</strong>
+        <p>"I need to know my child can access quality mental health support easily and privately because I'm worried but don't want them to feel pressured or stigmatized."</p>
+       </div>
+      </div>
+     </div><!-- Power-Interest Matrix -->
+     <div class="mission-section">
+      <h2>Power-Interest Matrix</h2>
+      <p style="margin-bottom: 2rem;">Stakeholder analysis showing influence and interest levels in student mental health solutions</p>
+      <div class="matrix-grid">
+       <div class="matrix-item">
+        <h4>High Power, High Interest</h4>
+        <ul>
+         <li>University Administration</li>
+         <li>Mental Health Professionals</li>
+         <li>Student Government</li>
+         <li>Parents/Families</li>
+        </ul>
+       </div>
+       <div class="matrix-item">
+        <h4>High Power, Low Interest</h4>
+        <ul>
+         <li>Board of Trustees</li>
+         <li>State Education Boards</li>
+         <li>Insurance Companies</li>
+         <li>Legal/Compliance Teams</li>
+        </ul>
+       </div>
+       <div class="matrix-item">
+        <h4>Low Power, High Interest</h4>
+        <ul>
+         <li>Students (Primary Users)</li>
+         <li>Resident Advisors</li>
+         <li>Faculty Members</li>
+         <li>Mental Health Advocates</li>
+        </ul>
+       </div>
+       <div class="matrix-item">
+        <h4>Low Power, Low Interest</h4>
+        <ul>
+         <li>General Public</li>
+         <li>Local Community</li>
+         <li>Non-clinical Staff</li>
+         <li>Alumni (non-donors)</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- INTERVIEWS PAGE -->
+   <section id="interviews" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Interview Insights</h2>
+     <p class="section-subtitle">Direct conversations with mental health professionals and students across 50+ universities</p>
+     <h3 style="color: #4FB7B1; font-size: 2.2rem; margin-bottom: 2rem; font-weight: 800;">👨‍⚕️ Mental Health Professional Interviews</h3>
+     <div class="interview-grid">
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👩‍⚕️
+        </div>
+        <div class="interviewee-info">
+         <h4>Dr. Rebecca Martinez</h4>
+         <p>Clinical Psychologist | 15 years university counseling</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What are the biggest barriers preventing students from seeking help?</p>
+        <p class="interview-answer">"The main barriers are multilayered. First, there's profound stigma - students fear being perceived as 'broken' or 'crazy' by their peers. Second, privacy concerns are huge, especially for students on scholarships or applying to graduate programs who worry about documentation. Third, accessibility - our center has a 3-4 week wait time, and many students are in crisis mode when they finally reach out. By then, the situation has often escalated significantly."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How can digital platforms complement traditional counseling?</p>
+        <p class="interview-answer">"Digital platforms fill critical gaps. They provide immediate support during our off-hours - students often experience crises at night or weekends when we're closed. They can help with early intervention through self-assessment tools and mood tracking, catching issues before they become severe. Most importantly, they reach the 70% of struggling students who will never walk through our door due to stigma. The key is ensuring digital tools complement, not replace, human care."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👨‍⚕️
+        </div>
+        <div class="interviewee-info">
+         <h4>Dr. James Chen</h4>
+         <p>University Counselor | 10 years clinical experience</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What features would you prioritize in a digital mental health platform?</p>
+        <p class="interview-answer">"Crisis intervention capabilities are absolutely paramount - the platform must recognize warning signs and escalate appropriately. Beyond that, I'd prioritize evidence-based tools like CBT exercises, mood tracking with pattern recognition, and psychoeducation resources. Peer support is invaluable but must be carefully moderated. Integration with professional services is essential - the platform shouldn't be a silo but a gateway to comprehensive care."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How critical is anonymity for student engagement?</p>
+        <p class="interview-answer">"Anonymity is a game-changer. In my experience, students are exponentially more honest about suicidal ideation, substance abuse, and trauma when they have guaranteed anonymity. Many use anonymous platforms as a 'testing ground' to share their story before they're ready for face-to-face therapy. The data shows anonymous users are 3x more likely to disclose high-risk behaviors, which means we can intervene earlier and more effectively."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👩‍⚕️
+        </div>
+        <div class="interviewee-info">
+         <h4>Dr. Lisa Patel</h4>
+         <p>Psychiatrist | Student mental health specialist</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What role should AI play in mental health support?</p>
+        <p class="interview-answer">"AI has tremendous potential for triage, psychoeducation, and teaching basic coping skills. An AI chatbot available 24/7 can provide immediate validation and basic support when no human is available. However, AI must be carefully designed with safety protocols - it needs to recognize its limitations and escalate to human professionals when appropriate. The goal is augmentation, not replacement of human care."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What concerns do you have about digital mental health platforms?</p>
+        <p class="interview-answer">"My primary concerns are quality control, data security, and ensuring students in acute crisis receive appropriate human intervention. The platform must be HIPAA compliant, have robust encryption, and clear protocols for crisis situations. There's also the risk of students using digital tools as a substitute for necessary medication or therapy when they need more intensive treatment. Proper screening and escalation pathways are critical."</p>
+       </div>
+      </div>
+     </div>
+     <h3 style="color: #4FB7B1; font-size: 2.2rem; margin: 4rem 0 2rem; font-weight: 800;">👨‍🎓 Student Interviews Across Age Groups</h3>
+     <div class="interview-grid">
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👩‍🎓
+        </div>
+        <div class="interviewee-info">
+         <h4>Emma, 20</h4>
+         <p>2nd Year Business Major | Stanford University</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">Have you considered seeking mental health support? What stopped you?</p>
+        <p class="interview-answer">"Yes, especially during midterms and finals when the stress becomes unbearable. I've had panic attacks in the library at 2 AM. But I've never gone to campus counseling because I'm terrified someone will see me there - word spreads fast on campus. I also worry it could somehow show up on my record and affect grad school applications. I'd feel so much more comfortable using an app privately from my dorm room where no one would know."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What features would make you actually use a mental health app?</p>
+        <p class="interview-answer">"Definitely anonymity - I need to know my information is completely private and secure. Availability at odd hours is crucial because that's when I'm usually struggling. I'd love mood tracking to understand patterns in my anxiety, quick stress-relief exercises I can do between classes, and maybe a community feature where I can anonymously connect with other students going through similar experiences. Knowing I'm not alone would help so much."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👨‍💻
+        </div>
+        <div class="interviewee-info">
+         <h4>Michael, 19</h4>
+         <p>1st Year Computer Science | MIT</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How do you currently cope with academic stress and loneliness?</p>
+        <p class="interview-answer">"Honestly, not very well. I usually just push through or distract myself with gaming. I talk to friends sometimes, but they're all dealing with their own struggles. I tried a meditation app once, but it felt too generic - not designed for student-specific problems like imposter syndrome or exam anxiety. I'm homesick a lot and feel isolated. Having resources specifically made for college students dealing with adjustment issues would be incredibly helpful."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">Would you trust a digital mental health platform over traditional counseling?</p>
+        <p class="interview-answer">"I think I'd actually prefer it, at least initially. I'm more comfortable typing out my thoughts than speaking them face-to-face. Plus, no scheduling hassles or commuting to appointments. If the platform had real licensed counselors available and strong privacy protections, I'd definitely give it a try. Starting digitally feels less intimidating than walking into a counseling office."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👩‍🔬
+        </div>
+        <div class="interviewee-info">
+         <h4>Priya, 22</h4>
+         <p>4th Year Biology Major | Johns Hopkins</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What are your main frustrations with traditional campus counseling?</p>
+        <p class="interview-answer">"The wait times are absolutely terrible - usually 2-3 weeks minimum for an appointment. When you're in crisis, you can't wait that long. The crisis has either passed or gotten much worse by the time you finally get in. Also, the hours are incredibly inconvenient - only weekday afternoons when I have lab work. I need something more flexible and immediate that works with my impossible schedule as a pre-med student."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How has stress impacted your academic performance and health?</p>
+        <p class="interview-answer">"Significantly. During my worst periods of anxiety, I can't focus on studying or retain information. I've pulled all-nighters that wrecked my health. I've experienced burnout so severe I considered dropping out. Having real-time tools to manage stress and anxiety - like quick meditation exercises or crisis support - would have prevented some of my worst episodes. The academic pressure in pre-med is relentless and I needed better coping mechanisms."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👨‍🎨
+        </div>
+        <div class="interviewee-info">
+         <h4>Alex, 21</h4>
+         <p>3rd Year Art Major | RISD</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How does creative pressure affect your mental health?</p>
+        <p class="interview-answer">"The pressure is constant and unique - I'm not just worried about grades, but whether my work is 'good enough' or 'original enough.' I experience severe creative blocks tied to anxiety and perfectionism. When my anxiety is high, I literally can't create anything, which creates this vicious cycle. Having tools specifically for performance anxiety, creative blocks, and perfectionism would be game-changing. Generic stress management doesn't address what artists go through."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What would make you engage with a mental health platform regularly?</p>
+        <p class="interview-answer">"It needs to feel relevant to my specific struggles as an art student. Exercises for creative anxiety, connecting with other artists dealing with similar pressures, and tracking how my mental state affects my creative output would all be valuable. Maybe a journal feature where I can track what triggers my creative blocks. And definitely peer support - talking to other art students who understand this unique pressure would help me feel less alone in my struggles."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👩‍⚕️
+        </div>
+        <div class="interviewee-info">
+         <h4>Aisha, 24</h4>
+         <p>2nd Year Medical Student | Harvard Medical School</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What mental health challenges are specific to medical students?</p>
+        <p class="interview-answer">"Medical school is a pressure cooker. We're dealing with massive academic loads, clinical rotations, sleep deprivation, exposure to trauma and death, and the constant fear of making mistakes that could harm patients. There's also a toxic culture of 'toughing it out' - seeking mental health help is seen as weakness, which is ironic since we're training to be healers. The rates of depression, anxiety, and burnout among medical students are alarmingly high, but nobody talks about it."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">Would you use a mental health app? What features would be essential?</p>
+        <p class="interview-answer">"Absolutely, but only if it's completely anonymous and secure. I can't risk anything going in my academic file or medical board knowing I sought mental health treatment. Essential features would include crisis support for high-stress moments during rotations, burnout assessments, sleep tracking integrated with mental health metrics, and peer support from other medical students who truly understand this unique hell. Quick stress-relief techniques I can do between patient encounters would be invaluable."</p>
+       </div>
+      </div>
+      <div class="interview-card">
+       <div class="interview-header">
+        <div class="interviewee-avatar">
+         👨‍🎓
+        </div>
+        <div class="interviewee-info">
+         <h4>Carlos, 23</h4>
+         <p>PhD Student in Physics | Caltech</p>
+        </div>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">How does graduate school stress differ from undergraduate?</p>
+        <p class="interview-answer">"Graduate school stress is more chronic and existential. It's not just about passing classes - it's about producing original research, dealing with failed experiments, advisor dynamics, publish-or-perish pressure, and questioning whether you'll ever finish or get a job afterward. The isolation is intense because your research is so specialized that nobody outside your tiny subfield understands what you're doing. I've watched multiple colleagues develop severe depression and anxiety. Some have dropped out entirely."</p>
+       </div>
+       <div class="interview-qa">
+        <p class="interview-question">What support would actually help graduate students?</p>
+        <p class="interview-answer">"We need support that acknowledges graduate school is a job, not just school. Resources for dealing with advisor conflicts, imposter syndrome, work-life boundaries, and career uncertainty. Peer support from other PhD students is crucial - undergrads can't relate to what we're going through. Also, help recognizing when to persist versus when to leave - so many of us stay in toxic situations because we've invested years. Mental health support could help us make healthier decisions about our careers."</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- SOLUTION PAGE -->
+   <section id="solution" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Our Comprehensive Solution</h2>
+     <p class="section-subtitle">A four-pillar approach to transforming student mental health</p>
+     <div class="feature-grid">
+      <div class="glass-card">
+       <div class="feature-icon" style="background: linear-gradient(135deg, #4FB7B1 0%, #3a9d98 100%);">
+        💻
+       </div>
+       <h3 style="font-size: 2rem; color: #1B2B5B; margin-bottom: 1.5rem;">Digital Intervention Model</h3>
+       <p style="margin-bottom: 1.5rem; line-height: 1.9;">Leveraging cutting-edge technology to provide immediate, scalable mental health support that complements traditional counseling.</p>
+       <ul style="list-style: none; padding: 0; text-align: left;">
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> AI chatbot providing 24/7 emotional support and crisis triage</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Machine learning algorithms for early crisis detection</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Personalized mental wellness recommendations based on user data</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Mobile-first design for accessibility anywhere, anytime</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Evidence-based digital therapeutics and CBT tools</li>
+       </ul>
+      </div>
+      <div class="glass-card">
+       <div class="feature-icon" style="background: linear-gradient(135deg, #A7D3F3 0%, #4FB7B1 100%);">
+        🤝
+       </div>
+       <h3 style="font-size: 2rem; color: #1B2B5B; margin-bottom: 1.5rem;">Hybrid Counseling Model</h3>
+       <p style="margin-bottom: 1.5rem; line-height: 1.9;">Seamlessly integrating digital tools with human professional support for comprehensive care that meets students where they are.</p>
+       <ul style="list-style: none; padding: 0; text-align: left;">
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Virtual therapy sessions with licensed counselors</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Choice of video, audio, or text-based therapy formats</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Automated escalation from AI to human counselors when needed</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Integration with campus counseling centers for continuity of care</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Peer support communities moderated by mental health professionals</li>
+       </ul>
+      </div>
+      <div class="glass-card">
+       <div class="feature-icon" style="background: linear-gradient(135deg, #F3B9A5 0%, #e09d87 100%);">
+        📚
+       </div>
+       <h3 style="font-size: 2rem; color: #1B2B5B; margin-bottom: 1.5rem;">Awareness &amp; Mental Health Literacy</h3>
+       <p style="margin-bottom: 1.5rem; line-height: 1.9;">Breaking down stigma through education, normalization, and creating a culture where mental health is prioritized.</p>
+       <ul style="list-style: none; padding: 0; text-align: left;">
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Comprehensive mental health education resource library</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Campus-wide destigmatization campaigns and events</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Preventive mental wellness workshops and webinars</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Self-assessment tools to help students recognize issues early</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Student ambassador program to normalize help-seeking</li>
+       </ul>
+      </div>
+      <div class="glass-card">
+       <div class="feature-icon" style="background: linear-gradient(135deg, #1B2B5B 0%, #2c3e7f 100%);">
+        🔒
+       </div>
+       <h3 style="font-size: 2rem; color: #1B2B5B; margin-bottom: 1.5rem;">Privacy &amp; Trust Infrastructure</h3>
+       <p style="margin-bottom: 1.5rem; line-height: 1.9;">Building the foundation of trust through industry-leading security, transparency, and user control over personal data.</p>
+       <ul style="list-style: none; padding: 0; text-align: left;">
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> End-to-end encryption for all communications and data</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> HIPAA, FERPA, and GDPR compliance</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Zero data sharing with universities without explicit consent</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> Anonymous usage options with blockchain verification</li>
+        <li style="padding: 0.8rem 0; color: #6c757d; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: #4FB7B1; font-weight: bold;">✓</span> User-controlled data deletion and export capabilities</li>
+       </ul>
+      </div>
+     </div>
+     <div class="mission-section" style="margin-top: 4rem;">
+      <h2>🚀 Implementation Roadmap</h2>
+      <p><strong>Phase 1 - Foundation (Months 1-4):</strong> Launch MVP with core features including AI chatbot, mood tracking, journaling, resource library, and crisis support. Pilot program with 5 partner universities. Establish counselor network and training protocols. Focus on user feedback and rapid iteration.</p>
+      <p><strong>Phase 2 - Expansion (Months 5-8):</strong> Add professional counselor booking system, peer support forums, guided meditation library, and advanced analytics dashboard. Expand to 25 universities across diverse institutional types. Launch mobile apps for iOS and Android. Implement gamification features to drive engagement.</p>
+      <p><strong>Phase 3 - Scale (Months 9-12):</strong> Deploy crisis detection algorithms, multi-language support, and time management tools. Expand counselor network nationally. Launch awareness campaigns and student ambassador programs. Partner with 100+ universities. Integrate with campus health systems.</p>
+      <p><strong>Phase 4 - Optimization (Year 2):</strong> Refine AI algorithms based on 100K+ user interactions. Launch predictive analytics for proactive outreach. Develop specialized content for different majors and demographics. Expand internationally. Build research partnerships to publish efficacy data.</p>
+      <p><strong>Long-term Vision (Years 3-5):</strong> Become the standard mental health platform for higher education globally. Expand to high schools and workplace wellness. Continuous innovation in AI, VR therapy, and digital therapeutics. Build sustainable model through university partnerships and insurance integration while keeping services affordable or free for all students.</p>
+     </div>
+    </div>
+   </section><!-- DASHBOARD PAGE -->
+   <section id="dashboard" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Admin &amp; Counselor Dashboard</h2>
+     <p class="section-subtitle">Real-time analytics and insights for mental health professionals</p><!-- Crisis Alerts -->
+     <div class="alert-box critical">
+      <div class="alert-header"><span>🚨</span> <span>3 Critical Crisis Alerts Requiring Immediate Attention</span>
+      </div>
+      <p class="alert-text">Students flagged by AI crisis detection system. Click to view details and initiate contact protocols.</p>
+     </div>
+     <div class="alert-box">
+      <div class="alert-header"><span>⚠️</span> <span>12 Students Showing Elevated Stress Patterns</span>
+      </div>
+      <p class="alert-text">Proactive outreach recommended based on mood tracking data and engagement patterns.</p>
+     </div><!-- Dashboard Metrics -->
+     <div class="dashboard-grid">
+      <div class="dashboard-card">
+       <h3>Active Users</h3>
+       <div class="metric-row"><span class="metric-label">Daily Active Users</span> <span class="metric-value">2,847</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Weekly Active Users</span> <span class="metric-value">8,234</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Monthly Active Users</span> <span class="metric-value">15,692</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">User Growth (30d)</span> <span class="metric-value" style="color: #28a745;">+23%</span>
+       </div>
+      </div>
+      <div class="dashboard-card">
+       <h3>Engagement Metrics</h3>
+       <div class="metric-row"><span class="metric-label">Avg. Session Duration</span> <span class="metric-value">18m</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Chat Sessions Today</span> <span class="metric-value">1,234</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Journal Entries (24h)</span> <span class="metric-value">867</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Mood Logs (24h)</span> <span class="metric-value">3,456</span>
+       </div>
+      </div>
+      <div class="dashboard-card">
+       <h3>Counselor Performance</h3>
+       <div class="metric-row"><span class="metric-label">Available Counselors</span> <span class="metric-value">47</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Sessions Completed</span> <span class="metric-value">234</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Avg. Response Time</span> <span class="metric-value">4.2m</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Satisfaction Rating</span> <span class="metric-value">4.8/5</span>
+       </div>
+      </div>
+      <div class="dashboard-card">
+       <h3>Crisis Intervention</h3>
+       <div class="metric-row"><span class="metric-label">Critical Alerts (24h)</span> <span class="metric-value" style="color: #dc3545;">3</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">High Risk Users</span> <span class="metric-value" style="color: #ffc107;">12</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Crisis Chats (7d)</span> <span class="metric-value">47</span>
+       </div>
+       <div class="metric-row"><span class="metric-label">Emergency Escalations</span> <span class="metric-value">8</span>
+       </div>
+      </div>
+     </div><!-- Charts -->
+     <div class="mission-section">
+      <h2>📊 Student Well-being Trends</h2>
+      <div class="chart-placeholder">
+       <p style="font-size: 3rem; margin-bottom: 1rem;">📈</p>
+       <p style="font-size: 1.2rem; font-weight: 600;">Interactive Chart: Average Mood Score Over Time</p>
+       <p>Line graph showing aggregate mood scores trending upward from 5.2 to 6.8 over the past semester</p>
+      </div>
+     </div>
+     <div class="dashboard-grid">
+      <div class="mission-section" style="margin: 0;">
+       <h2>�����️ Stress Heatmap</h2>
+       <div class="chart-placeholder">
+        <p style="font-size: 2.5rem; margin-bottom: 1rem;">🔥</p>
+        <p style="font-weight: 600;">Campus Stress Patterns by Time of Day</p>
+        <p>Heat map showing peak stress during 11PM-2AM and exam periods</p>
+       </div>
+      </div>
+      <div class="mission-section" style="margin: 0;">
+       <h2>🏫 Department Analytics</h2>
+       <div class="chart-placeholder">
+        <p style="font-size: 2.5rem; margin-bottom: 1rem;">📊</p>
+        <p style="font-weight: 600;">Mental Health Metrics by Major</p>
+        <p>Engineering, Pre-Med, and Business showing highest stress levels</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- COMMUNITY PAGE -->
+   <section id="community" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Community &amp; Events</h2>
+     <p class="section-subtitle">Connect, learn, and grow together in a supportive environment</p>
+     <h3 style="color: #4FB7B1; font-size: 2rem; margin-bottom: 2rem; font-weight: 800;">📅 Upcoming Events &amp; Workshops</h3>
+     <div class="community-grid">
+      <div class="community-card">
+       <div class="community-image">
+        🧘
+       </div>
+       <div class="community-content">
+        <h3>Mindfulness &amp; Meditation Workshop</h3>
+        <p>Learn evidence-based mindfulness techniques to manage academic stress and anxiety. Led by certified meditation instructor Dr. Sarah Chen.</p>
+        <div class="community-meta"><span class="community-date">📅 March 15, 2024 • 6:00 PM EST</span> <span class="community-participants">234 registered</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        💬
+       </div>
+       <div class="community-content">
+        <h3>Managing Exam Anxiety Webinar</h3>
+        <p>Practical strategies for reducing test anxiety and improving performance during high-stakes exams. Interactive Q&amp;A session included.</p>
+        <div class="community-meta"><span class="community-date">📅 March 18, 2024 • 7:00 PM EST</span> <span class="community-participants">412 registered</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        🎯
+       </div>
+       <div class="community-content">
+        <h3>Building Resilience Workshop</h3>
+        <p>Develop mental toughness and resilience skills to bounce back from setbacks and maintain well-being during challenging times.</p>
+        <div class="community-meta"><span class="community-date">📅 March 22, 2024 • 5:30 PM EST</span> <span class="community-participants">189 registered</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <h3 style="color: #4FB7B1; font-size: 2rem; margin: 4rem 0 2rem; font-weight: 800;">👥 Peer Support Groups</h3>
+     <div class="community-grid">
+      <div class="community-card">
+       <div class="community-image">
+        😰
+       </div>
+       <div class="community-content">
+        <h3>Anxiety Support Circle</h3>
+        <p>A safe, moderated space for students dealing with anxiety disorders to share experiences, coping strategies, and mutual support.</p>
+        <div class="community-meta"><span class="community-date">Weekly • Wednesdays 7PM</span> <span class="community-participants">156 members</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        🌱
+       </div>
+       <div class="community-content">
+        <h3>Depression Recovery Group</h3>
+        <p>Connect with peers on similar recovery journeys. Share victories, challenges, and receive encouragement from those who understand.</p>
+        <div class="community-meta"><span class="community-date">Bi-weekly • Mondays 6PM</span> <span class="community-participants">203 members</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        🎓
+       </div>
+       <div class="community-content">
+        <h3>First-Year Student Support</h3>
+        <p>Navigating the transition to college life. Connect with fellow first-years dealing with homesickness, adjustment challenges, and new freedoms.</p>
+        <div class="community-meta"><span class="community-date">Weekly • Thursdays 8PM</span> <span class="community-participants">342 members</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        🔬
+       </div>
+       <div class="community-content">
+        <h3>STEM Student Wellness</h3>
+        <p>For students in demanding STEM programs dealing with imposter syndrome, perfectionism, and work-life balance challenges.</p>
+        <div class="community-meta"><span class="community-date">Weekly • Tuesdays 7PM</span> <span class="community-participants">278 members</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        🌍
+       </div>
+       <div class="community-content">
+        <h3>International Student Circle</h3>
+        <p>Support group specifically for international students navigating cultural adjustment, homesickness, and unique mental health challenges.</p>
+        <div class="community-meta"><span class="community-date">Weekly • Fridays 6PM</span> <span class="community-participants">194 members</span>
+        </div>
+       </div>
+      </div>
+      <div class="community-card">
+       <div class="community-image">
+        📚
+       </div>
+       <div class="community-content">
+        <h3>PhD &amp; Grad Student Support</h3>
+        <p>Graduate students face unique pressures. Connect with others dealing with advisor relationships, dissertation stress, and career uncertainty.</p>
+        <div class="community-meta"><span class="community-date">Bi-weekly • Saturdays 4PM</span> <span class="community-participants">167 members</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <h3 style="color: #4FB7B1; font-size: 2rem; margin: 4rem 0 2rem; font-weight: 800;">💪 Success Stories</h3>
+     <div class="testimonial-grid">
+      <div class="testimonial-card">
+       <p class="testimonial-text">"The anxiety support group changed my life. Hearing other students share their struggles made me realize I wasn't alone or 'broken.' The peer support combined with the platform's tools helped me go from daily panic attacks to managing my anxiety effectively. I actually enjoy college now."</p>
+       <p class="testimonial-author">Jessica L.</p>
+       <p class="testimonial-role">Sophomore, Business Major</p>
+      </div>
+      <div class="testimonial-card">
+       <p class="testimonial-text">"As an international student, I felt completely isolated until I found the international student circle. Connecting with others who understood the cultural adjustment challenges, homesickness, and language barriers made all the difference. I've made lifelong friends and developed real coping strategies."</p>
+       <p class="testimonial-author">Wei C.</p>
+       <p class="testimonial-role">Junior, Computer Science</p>
+      </div>
+      <div class="testimonial-card">
+       <p class="testimonial-text">"The workshops on exam anxiety gave me practical tools I still use today. Combined with mood tracking and the peer community, I went from barely passing to Dean's List. Mental health support isn't just about feeling better - it directly improved my academic performance."</p>
+       <p class="testimonial-author">Marcus T.</p>
+       <p class="testimonial-role">Senior, Engineering</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- KNOWLEDGE HUB PAGE -->
+   <section id="knowledge" class="page-section">
+    <div class="content-wrapper">
+     <h2 class="section-title">Knowledge Hub</h2>
+     <p class="section-subtitle">Evidence-based resources, expert insights, and practical guidance</p>
+     <div class="knowledge-tabs"><button class="knowledge-tab active" data-tab="articles">📝 Articles</button> <button class="knowledge-tab" data-tab="videos">🎥 Videos</button> <button class="knowledge-tab" data-tab="podcasts">🎧 Podcasts</button> <button class="knowledge-tab" data-tab="tips">💡 Quick Tips</button>
+     </div><!-- Articles Tab -->
+     <div class="knowledge-content active" id="articles">
+      <div class="article-card">
+       <h3>Understanding Anxiety in College Students: A Complete Guide</h3>
+       <p>Learn about the causes, symptoms, and evidence-based treatments for anxiety disorders common in higher education. This comprehensive guide covers generalized anxiety, social anxiety, panic disorder, and test anxiety with practical coping strategies.</p>
+       <div class="article-meta"><span>📅 March 10, 2024</span> <span>⏱️ 12 min read</span> <span>👤 Dr. Emily Chen, Clinical Psychologist</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>The Science of Sleep: How to Optimize Rest for Academic Performance</h3>
+       <p>Discover the critical relationship between sleep and mental health, learning, and memory consolidation. Evidence-based strategies for improving sleep hygiene, managing all-nighters, and resetting your circadian rhythm during exam periods.</p>
+       <div class="article-meta"><span>📅 March 8, 2024</span> <span>⏱️ 10 min read</span> <span>👤 Dr. James Rodriguez, Sleep Specialist</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>Recognizing Depression vs. Normal College Stress</h3>
+       <p>Learn to differentiate between typical academic stress and clinical depression. Understand warning signs, when to seek professional help, and how to support friends who may be struggling with depression.</p>
+       <div class="article-meta"><span>📅 March 5, 2024</span> <span>⏱️ 15 min read</span> <span>👤 Dr. Maria Santos, Mental Health Counselor</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>Mindfulness and Meditation for Students: Getting Started</h3>
+       <p>A beginner's guide to incorporating mindfulness practices into your busy student life. Learn simple techniques that take just 5-10 minutes and can significantly reduce stress and improve focus.</p>
+       <div class="article-meta"><span>📅 March 3, 2024</span> <span>⏱️ 8 min read</span> <span>👤 Sarah Williams, Mindfulness Coach</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>Breaking the Stigma: Why Seeking Mental Health Help is Strength</h3>
+       <p>Addressing cultural and social stigma around mental health treatment. Personal stories from successful professionals and students who prioritized their mental health and thrived.</p>
+       <div class="article-meta"><span>📅 March 1, 2024</span> <span>⏱️ 11 min read</span> <span>👤 Alex Johnson, Student Advocate</span>
+       </div>
+      </div>
+     </div><!-- Videos Tab -->
+     <div class="knowledge-content" id="videos">
+      <div class="article-card">
+       <h3>🎥 5-Minute Breathing Exercises for Instant Stress Relief</h3>
+       <p>Quick, science-backed breathing techniques you can do anywhere - in the library, before presentations, or during study breaks. Demonstrated by certified yoga instructor.</p>
+       <div class="article-meta"><span>⏱️ 5:32 minutes</span> <span>👁️ 45,231 views</span> <span>⭐ 4.9/5</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>🎥 Cognitive Behavioral Therapy (CBT) Basics for Students</h3>
+       <p>Learn the fundamentals of CBT and how to challenge negative thought patterns. Practical exercises you can start using immediately to improve mood and reduce anxiety.</p>
+       <div class="article-meta"><span>⏱️ 18:45 minutes</span> <span>👁️ 32,104 views</span> <span>⭐ 4.8/5</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>🎥 Managing Imposter Syndrome in Academic Settings</h3>
+       <p>Understanding and overcoming imposter syndrome - the feeling that you don't belong or aren't good enough despite evidence of success. Featuring interviews with accomplished students and professionals.</p>
+       <div class="article-meta"><span>⏱️ 22:10 minutes</span> <span>👁️ 28,567 views</span> <span>⭐ 4.9/5</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>🎥 Building Healthy Boundaries with Academic Work</h3>
+       <p>Learn to set and maintain boundaries between academic work and personal life. Strategies for preventing burnout while maintaining high academic performance.</p>
+       <div class="article-meta"><span>⏱️ 15:20 minutes</span> <span>👁️ 19,845 views</span> <span>⭐ 4.7/5</span>
+       </div>
+      </div>
+     </div><!-- Podcasts Tab -->
+     <div class="knowledge-content" id="podcasts">
+      <div class="article-card">
+       <h3>🎧 Student Mental Health Matters - Episode 1: Anxiety in College</h3>
+       <p>Deep dive into college anxiety with psychologist Dr. Emily Chen and three student guests sharing their personal journeys from struggle to success.</p>
+       <div class="article-meta"><span>⏱️ 45 minutes</span> <span>👁️ 12,403 listens</span> <span>⭐ 4.8/5</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>🎧 Student Mental Health Matters - Episode 2: Depression &amp; Recovery</h3>
+       <p>Honest conversations about depression in higher education, treatment options, and sustainable recovery strategies. Featuring mental health professionals and students in various stages of recovery.</p>
+       <div class="article-meta"><span>⏱️ 52 minutes</span> <span>👁️ 10,892 listens</span> <span>⭐ 4.9/5</span>
+       </div>
+      </div>
+      <div class="article-card">
+       <h3>🎧 Student Mental Health Matters - Episode 3: International Student Experience</h3>
+       <p>Exploring unique mental health challenges faced by international students including cultural adjustment, homesickness, and navigating different mental health perspectives.</p>
+       <div class="article-meta"><span>⏱️ 38 minutes</span> <span>👁️ 8,234 listens</span> <span>⭐ 4.7/5</span>
+       </div>
+      </div>
+     </div><!-- Quick Tips Tab -->
+     <div class="knowledge-content" id="tips">
+      <div class="feature-grid">
+       <div class="feature-card">
+        <div class="feature-icon">
+         ��
+        </div>
+        <h3>5-Minute Stress Reset</h3>
+        <p>Feeling overwhelmed? Try the 5-4-3-2-1 grounding technique: Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This brings you back to the present moment.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         💤
+        </div>
+        <h3>Better Sleep Tonight</h3>
+        <p>Set a bedtime alarm 1 hour before sleep. No screens 30 minutes before bed. Keep room cool (65-68°F). Use blackout curtains. Avoid caffeine after 2 PM.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         📝
+        </div>
+        <h3>Brain Dump Technique</h3>
+        <p>Feeling anxious? Write down everything in your mind for 10 minutes without stopping. This clears mental clutter and helps identify what's really bothering you.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🚶
+        </div>
+        <h3>Movement Break</h3>
+        <p>Take a 10-minute walk every 2 hours of studying. Movement increases blood flow to the brain, reduces stress hormones, and improves focus when you return.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🍎
+        </div>
+        <h3>Mood-Boosting Nutrition</h3>
+        <p>Eat protein with every meal to stabilize blood sugar and mood. Include omega-3s (fish, walnuts), complex carbs, and stay hydrated. Skip energy drinks.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         👥
+        </div>
+        <h3>Social Connection</h3>
+        <p>Schedule one social activity per week, even when busy. Social isolation worsens mental health. Even a 15-minute coffee chat can boost mood significantly.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- LOGIN/SIGNUP PAGE -->
+   <section id="auth" class="page-section">
+    <div class="content-wrapper">
+     <div class="auth-container">
+      <div class="auth-header">
+       <h2>Welcome to MindCare Pro</h2>
+       <p>Your safe space for mental wellness and growth</p>
+      </div>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="student">Student Login</button> <button class="auth-tab" data-auth-tab="counselor">Counselor Login</button>
+      </div><!-- Student Auth Form -->
+      <form id="student-auth" class="auth-form">
+       <div class="form-group"><label for="student-email">Email Address</label> <input type="email" id="student-email" placeholder="your.email@university.edu" required>
+       </div>
+       <div class="form-group"><label for="student-password">Password</label> <input type="password" id="student-password" placeholder="Enter your password" required>
+       </div><button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;"> <span>Sign In Securely</span> </button>
+       <div class="form-divider">
+        or
+       </div><button type="button" class="btn-secondary" style="width: 100%; justify-content: center;"> <span>Create New Account</span> </button>
+       <p style="text-align: center; margin-top: 2rem; color: #6c757d; font-size: 0.95rem; line-height: 1.6;">🔒 Your privacy is protected with end-to-end encryption. By signing in, you agree to our <a href="#" style="color: #4FB7B1; font-weight: 600;">Privacy Policy</a> and <a href="#" style="color: #4FB7B1; font-weight: 600;">Terms of Service</a></p>
+       <div class="success-message" id="student-success">
+        <p>✓ Login successful! Redirecting to your dashboard...</p>
+       </div>
+      </form><!-- Counselor Auth Form -->
+      <form id="counselor-auth" class="auth-form" style="display: none;">
+       <div class="form-group"><label for="counselor-email">Professional Email</label> <input type="email" id="counselor-email" placeholder="counselor@institution.edu" required>
+       </div>
+       <div class="form-group"><label for="counselor-password">Password</label> <input type="password" id="counselor-password" placeholder="Enter your password" required>
+       </div>
+       <div class="form-group"><label for="counselor-id">License Number</label> <input type="text" id="counselor-id" placeholder="Your professional license number" required>
+       </div><button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;"> <span>Counselor Sign In</span> </button>
+       <p style="text-align: center; margin-top: 2rem; color: #6c757d; font-size: 0.95rem;">New counselor? Contact <a href="#" style="color: #4FB7B1; font-weight: 600;">admin@mindcarepro.edu</a> for registration</p>
+       <div class="success-message" id="counselor-success">
+        <p>✓ Login successful! Redirecting to counselor dashboard...</p>
+       </div>
+      </form>
+     </div>
+    </div>
+   </section>
+  </div><!-- Footer -->
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-section">
+     <h3>MindCare Pro</h3>
+     <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.8; margin-bottom: 1.5rem;">Transforming student mental health through technology, compassion, and evidence-based care. Available 24/7 for students in higher education worldwide.</p>
+     <div class="sdg-badge" style="margin-top: 1.5rem;"><span>🌍</span> <span>SDG Goal 3: Health &amp; Well-being</span>
+     </div>
+    </div>
+    <div class="footer-section">
+     <h3>Platform</h3>
+     <ul>
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="about">About Us</a></li>
+      <li><a href="#" data-page="features">Features</a></li>
+      <li><a href="#" data-page="research">Research</a></li>
+      <li><a href="#" data-page="solution">Our Solution</a></li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Resources</h3>
+     <ul>
+      <li><a href="#" data-page="knowledge">Knowledge Hub</a></li>
+      <li><a href="#" data-page="community">Community</a></li>
+      <li><a href="#" data-page="interviews">Student Stories</a></li>
+      <li><a href="#">Crisis Resources</a></li>
+      <li><a href="#">Mental Health Blog</a></li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Support</h3>
+     <ul>
+      <li><a href="#">🆘 Crisis Helpline: 988</a></li>
+      <li><a href="#">💬 24/7 Chat Support</a></li>
+      <li><a href="#">📧 support@mindcarepro.edu</a></li>
+      <li><a href="#">📞 1-800-MINDCARE</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+     </ul>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>© 2024 MindCare Pro - Digital Mental Health Support System. All rights reserved.</p>
+    <p style="margin-top: 0.8rem;">Built with ❤️ for students by mental health professionals and technologists</p>
+    <p style="margin-top: 0.8rem;">HIPAA Compliant • FERPA Compliant • GDPR Compliant • End-to-End Encrypted</p>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            hero_title: "Your Mental Wellness Journey Starts Here",
+            hero_tagline: "AI-Powered, Anonymous & Always Available",
+            help_button: "Get Immediate Help",
+            mission_statement: "To empower every student in higher education with accessible, stigma-free, and personalized mental health support through innovative technology and evidence-based practices.",
+            vision_statement: "A world where every student has instant access to comprehensive mental health resources, where seeking help is normalized, and where technology amplifies human compassion to create a supportive global community."
+        };
+
+        let config = defaultConfig;
+
+        async function onConfigChange(newConfig) {
+            config = newConfig;
+            
+            const heroTitle = document.getElementById('hero-title');
+            const heroTagline = document.getElementById('hero-tagline');
+            const helpButton = document.getElementById('help-button');
+            const missionStatement = document.getElementById('mission-statement');
+            const visionStatement = document.getElementById('vision-statement');
+
+            if (heroTitle) heroTitle.textContent = newConfig.hero_title || defaultConfig.hero_title;
+            if (heroTagline) heroTagline.textContent = newConfig.hero_tagline || defaultConfig.hero_tagline;
+            if (helpButton) {
+                const span = helpButton.querySelector('span:last-child');
+                if (span) span.textContent = newConfig.help_button || defaultConfig.help_button;
+            }
+            if (missionStatement) missionStatement.textContent = newConfig.mission_statement || defaultConfig.mission_statement;
+            if (visionStatement) visionStatement.textContent = newConfig.vision_statement || defaultConfig.vision_statement;
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["hero_title", config.hero_title || defaultConfig.hero_title],
+                    ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+                    ["help_button", config.help_button || defaultConfig.help_button],
+                    ["mission_statement", config.mission_statement || defaultConfig.mission_statement],
+                    ["vision_statement", config.vision_statement || defaultConfig.vision_statement]
+                ])
+            });
+
+            config = window.elementSdk.config;
+        }
+
+        onConfigChange(config);
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        document.querySelectorAll('[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = e.currentTarget.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // Auth tabs
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabType = tab.getAttribute('data-auth-tab');
+                
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                document.getElementById('student-auth').style.display = tabType === 'student' ? 'block' : 'none';
+                document.getElementById('counselor-auth').style.display = tabType === 'counselor' ? 'block' : 'none';
+            });
+        });
+
+        // Knowledge Hub tabs
+        document.querySelectorAll('.knowledge-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                document.querySelectorAll('.knowledge-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                document.querySelectorAll('.knowledge-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Auth forms
+        document.getElementById('student-auth').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const successMsg = document.getElementById('student-success');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                showPage('dashboard');
+                successMsg.classList.remove('show');
+            }, 2000);
+        });
+
+        document.getElementById('counselor-auth').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const successMsg = document.getElementById('counselor-success');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                showPage('dashboard');
+                successMsg.classList.remove('show');
+            }, 2000);
+        });
+
+        // Emergency button
+        document.getElementById('help-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+            modal.innerHTML = `
+                <div style="background: white; padding: 3rem; border-radius: 30px; max-width: 500px; text-align: center;">
+                    <h2 style="color: #1B2B5B; margin-bottom: 1rem; font-size: 2rem;">🆘 Crisis Support Available</h2>
+                    <p style="color: #6c757d; margin-bottom: 2rem; line-height: 1.8;">If you're in immediate danger, please call emergency services (911) or go to your nearest emergency room.</p>
+                    <div style="background: linear-gradient(135deg, #F3B9A5 0%, #e09d87 100%); padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+                        <p style="color: white; font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 600;">National Crisis Hotline</p>
+                        <p style="color: white; font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;">988</p>
+                        <p style="color: white;">Available 24/7 • Free & Confidential</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: linear-gradient(135deg, #4FB7B1 0%, #3a9d98 100%); color: white; padding: 1rem 2rem; border: none; border-radius: 25px; font-weight: 700; cursor: pointer; font-size: 1.1rem;">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a7b457bd025b13b',t:'MTc2NDY4MzE5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
